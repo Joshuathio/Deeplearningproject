@@ -1,0 +1,232 @@
+{
+  "name": "E6",
+  "change": "Arsitektur: wav2vec 2.0 XLS-R (encoder dibekukan)",
+  "config": {
+    "model": "w2v2_frozen",
+    "optimizer": "adam",
+    "lr": 0.0001,
+    "batch_size": 32,
+    "max_epochs": 20,
+    "patience": 5,
+    "augment": "none"
+  },
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "params_total": 315701377,
+  "params_trainable": 262657,
+  "train_time_s": 661.0413250923157,
+  "epochs_run": 20,
+  "best_epoch": 20,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6779800493717194,
+      "train_acc": 0.610125,
+      "val_loss": 0.6628708839416504,
+      "val_acc": 0.679,
+      "val_eer": 0.32099999999999995,
+      "epoch_time_s": 33.49916458129883
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6335170238018036,
+      "train_acc": 0.72525,
+      "val_loss": 0.6188001155853271,
+      "val_acc": 0.723,
+      "val_eer": 0.276,
+      "epoch_time_s": 33.09319734573364
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5708497756719589,
+      "train_acc": 0.78825,
+      "val_loss": 0.5647204132080078,
+      "val_acc": 0.78,
+      "val_eer": 0.21799999999999997,
+      "epoch_time_s": 32.72192096710205
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.5029708373546601,
+      "train_acc": 0.832625,
+      "val_loss": 0.5109219436645508,
+      "val_acc": 0.807,
+      "val_eer": 0.18699999999999997,
+      "epoch_time_s": 32.52259874343872
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.43727000379562375,
+      "train_acc": 0.86375,
+      "val_loss": 0.4811081428527832,
+      "val_acc": 0.782,
+      "val_eer": 0.17400000000000002,
+      "epoch_time_s": 32.62343168258667
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.38808412659168245,
+      "train_acc": 0.876875,
+      "val_loss": 0.4400110893249512,
+      "val_acc": 0.81,
+      "val_eer": 0.15200000000000002,
+      "epoch_time_s": 32.81282043457031
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.3450243594050407,
+      "train_acc": 0.8985,
+      "val_loss": 0.3990706596374512,
+      "val_acc": 0.85,
+      "val_eer": 0.135,
+      "epoch_time_s": 32.95090460777283
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.30850765722990037,
+      "train_acc": 0.909875,
+      "val_loss": 0.4071490230560303,
+      "val_acc": 0.802,
+      "val_eer": 0.13,
+      "epoch_time_s": 33.36525774002075
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.2840139667987823,
+      "train_acc": 0.91475,
+      "val_loss": 0.3570831604003906,
+      "val_acc": 0.847,
+      "val_eer": 0.128,
+      "epoch_time_s": 32.816558599472046
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.263585809469223,
+      "train_acc": 0.918375,
+      "val_loss": 0.34629394340515135,
+      "val_acc": 0.843,
+      "val_eer": 0.126,
+      "epoch_time_s": 32.77137303352356
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.24527067208290101,
+      "train_acc": 0.922625,
+      "val_loss": 0.31669414806365964,
+      "val_acc": 0.865,
+      "val_eer": 0.123,
+      "epoch_time_s": 32.7661988735199
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.22639661428332328,
+      "train_acc": 0.932125,
+      "val_loss": 0.30416211891174316,
+      "val_acc": 0.871,
+      "val_eer": 0.118,
+      "epoch_time_s": 32.812355518341064
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.21166718661785125,
+      "train_acc": 0.93475,
+      "val_loss": 0.30584921264648435,
+      "val_acc": 0.866,
+      "val_eer": 0.12,
+      "epoch_time_s": 32.884244441986084
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.20571612489223481,
+      "train_acc": 0.933,
+      "val_loss": 0.28428092765808105,
+      "val_acc": 0.882,
+      "val_eer": 0.118,
+      "epoch_time_s": 32.65412664413452
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.19324741947650909,
+      "train_acc": 0.937125,
+      "val_loss": 0.27165104484558106,
+      "val_acc": 0.884,
+      "val_eer": 0.11499999999999999,
+      "epoch_time_s": 32.61006832122803
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.18494678756594657,
+      "train_acc": 0.93975,
+      "val_loss": 0.26651426219940183,
+      "val_acc": 0.882,
+      "val_eer": 0.118,
+      "epoch_time_s": 32.69493079185486
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.17577825039625167,
+      "train_acc": 0.944125,
+      "val_loss": 0.26278328800201417,
+      "val_acc": 0.883,
+      "val_eer": 0.11699999999999999,
+      "epoch_time_s": 32.933462142944336
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.1685758535861969,
+      "train_acc": 0.94575,
+      "val_loss": 0.25569370460510255,
+      "val_acc": 0.896,
+      "val_eer": 0.11599999999999999,
+      "epoch_time_s": 32.64651346206665
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.1629688458442688,
+      "train_acc": 0.947375,
+      "val_loss": 0.24871072959899904,
+      "val_acc": 0.889,
+      "val_eer": 0.10599999999999998,
+      "epoch_time_s": 32.519108295440674
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.15866927766799926,
+      "train_acc": 0.94875,
+      "val_loss": 0.25788942527770997,
+      "val_acc": 0.885,
+      "val_eer": 0.10399999999999998,
+      "epoch_time_s": 32.5910062789917
+    }
+  ],
+  "val_eer": 0.10399999999999998,
+  "threshold": 0.349609375,
+  "test": {
+    "eer": 0.10799999999999998,
+    "acc": 0.888,
+    "precision": 0.8864541832669323,
+    "recall": 0.89,
+    "f1": 0.8882235528942116,
+    "auc": 0.952112,
+    "loss": 0.2820838766098022,
+    "tn": 443,
+    "fp": 57,
+    "fn": 55,
+    "tp": 445,
+    "bonafide_fpr": 0.114,
+    "recall_per_generator": {
+      "chatgpt_tts_flac": 1.0,
+      "elevenlabs": 1.0,
+      "heygen": 1.0,
+      "indonesian_common_coqui": 1.0,
+      "indonesian_common_edge_tts": 1.0,
+      "indonesian_common_f5": 0.6809,
+      "indonesian_common_vits": 0.9787,
+      "indonesian_giga2_coqui": 1.0,
+      "indonesian_giga2_edge_tts": 1.0,
+      "indonesian_giga2_f5": 0.1702,
+      "indonesian_giga2_vits": 1.0,
+      "minimax": 1.0
+    }
+  },
+  "inference_ms_cpu": 303.6636500619352
+}
