@@ -1,0 +1,12 @@
+torch>=2.3
+numpy
+pandas
+pyarrow
+scikit-learn
+librosa
+soundfile
+soxr
+matplotlib
+huggingface_hub
+fsspec
+transformers   # hanya untuk model wav2vec 2.0

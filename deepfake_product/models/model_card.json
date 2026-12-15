@@ -1,0 +1,9 @@
+{
+  "nama": "CNN-BiLSTM dengan augmentasi kompresi (cnn_bilstm_codec)",
+  "data": "SEA-Spoof, 200.365 klip latih dari 6 bahasa",
+  "bahasa": ["Indonesia", "Melayu", "Thai", "Vietnam", "Hindi", "Tamil"],
+  "eer_persen": {"bersih": 0.68, "opus": 1.63, "mp3": 1.42, "amr": 2.39},
+  "akurasi_test_persen": 99.32,
+  "klip_test": 50035,
+  "catatan": "EER bersih dihitung pada seluruh data test. EER terkompresi dihitung pada 12.000 klip test yang dikompresi ulang."
+}

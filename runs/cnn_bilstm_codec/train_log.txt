@@ -1,0 +1,58 @@
+[03:02:26] Run: cnn_bilstm_codec | device: NVIDIA GeForce RTX 5070 Ti | args: {'data': 'data_full', 'out': 'runs', 'name': None, 'model': 'cnn_bilstm', 'w2v2_name': None, 'langs': None, 'epochs': 30, 'patience': 5, 'batch_size': 64, 'lr': 0.0001, 'optimizer': 'adam', 'weight_decay': 0.01, 'augment': 'codec', 'codec_prob': 0.3, 'samples_per_epoch': None, 'val_per_cell': 2000, 'workers': 6, 'seed': 42, 'resume': True, 'no_amp': False}
+[03:02:26] Data train: {0: {'hi': 11458, 'id': 16519, 'ms': 3071, 'ta': 6973, 'th': 11200, 'vi': 10775}, 1: {'hi': 23378, 'id': 29158, 'ms': 19081, 'ta': 16997, 'th': 28815, 'vi': 22940}}
+[03:02:26] train 200,365 | val (per epoch) 23,595 dari 49,565 | test 50,035
+[03:02:26] Codec ffmpeg yang tersedia: ['mp3', 'opus', 'amr']
+[03:02:27] Model cnn_bilstm: 816,833 parameter (816,833 dilatih)
+[03:18:33] epoch  1 | train loss 0.3388 acc 0.8462 | val loss 0.1332 acc 0.9515 EER 4.45% | lr 1.0e-04 | 16.1 menit
+[03:18:33]   model terbaik baru disimpan (epoch 1)
+[03:34:01] epoch  2 | train loss 0.2024 acc 0.9174 | val loss 0.0794 acc 0.9712 EER 2.84% | lr 1.0e-04 | 15.5 menit
+[03:34:01]   model terbaik baru disimpan (epoch 2)
+[03:49:42] epoch  3 | train loss 0.1525 acc 0.9394 | val loss 0.0600 acc 0.9794 EER 2.03% | lr 1.0e-04 | 15.7 menit
+[03:49:42]   model terbaik baru disimpan (epoch 3)
+[04:05:56] epoch  4 | train loss 0.1240 acc 0.9519 | val loss 0.0470 acc 0.9838 EER 1.33% | lr 1.0e-04 | 16.2 menit
+[04:05:56]   model terbaik baru disimpan (epoch 4)
+[04:22:16] epoch  5 | train loss 0.1041 acc 0.9603 | val loss 0.0480 acc 0.9830 EER 1.69% | lr 1.0e-04 | 16.3 menit
+[04:38:31] epoch  6 | train loss 0.0921 acc 0.9653 | val loss 0.0567 acc 0.9802 EER 1.39% | lr 1.0e-04 | 16.3 menit
+[04:54:40] epoch  7 | train loss 0.0807 acc 0.9697 | val loss 0.0395 acc 0.9864 EER 1.34% | lr 1.0e-04 | 16.1 menit
+[05:10:50] epoch  8 | train loss 0.0629 acc 0.9769 | val loss 0.0314 acc 0.9901 EER 1.00% | lr 5.0e-05 | 16.2 menit
+[05:10:50]   model terbaik baru disimpan (epoch 8)
+[05:27:08] epoch  9 | train loss 0.0561 acc 0.9794 | val loss 0.0298 acc 0.9898 EER 1.00% | lr 5.0e-05 | 16.3 menit
+[05:43:08] epoch 10 | train loss 0.0513 acc 0.9810 | val loss 0.0323 acc 0.9901 EER 1.02% | lr 5.0e-05 | 16.0 menit
+[05:59:12] epoch 11 | train loss 0.0491 acc 0.9819 | val loss 0.0281 acc 0.9908 EER 0.81% | lr 5.0e-05 | 16.1 menit
+[05:59:12]   model terbaik baru disimpan (epoch 11)
+[06:15:52] epoch 12 | train loss 0.0474 acc 0.9827 | val loss 0.0238 acc 0.9925 EER 0.74% | lr 5.0e-05 | 16.7 menit
+[06:15:52]   model terbaik baru disimpan (epoch 12)
+[06:32:01] epoch 13 | train loss 0.0457 acc 0.9835 | val loss 0.0230 acc 0.9927 EER 0.75% | lr 5.0e-05 | 16.2 menit
+[06:48:02] epoch 14 | train loss 0.0432 acc 0.9844 | val loss 0.0248 acc 0.9919 EER 0.78% | lr 5.0e-05 | 16.0 menit
+[07:04:34] epoch 15 | train loss 0.0417 acc 0.9848 | val loss 0.0280 acc 0.9914 EER 0.70% | lr 5.0e-05 | 16.5 menit
+[07:04:34]   model terbaik baru disimpan (epoch 15)
+[07:20:31] epoch 16 | train loss 0.0408 acc 0.9851 | val loss 0.0232 acc 0.9924 EER 0.80% | lr 5.0e-05 | 16.0 menit
+[07:36:30] epoch 17 | train loss 0.0389 acc 0.9859 | val loss 0.0234 acc 0.9924 EER 0.76% | lr 5.0e-05 | 16.0 menit
+[07:52:30] epoch 18 | train loss 0.0368 acc 0.9867 | val loss 0.0189 acc 0.9940 EER 0.60% | lr 5.0e-05 | 16.0 menit
+[07:52:30]   model terbaik baru disimpan (epoch 18)
+[08:08:34] epoch 19 | train loss 0.0351 acc 0.9871 | val loss 0.0217 acc 0.9929 EER 0.69% | lr 5.0e-05 | 16.1 menit
+[08:24:42] epoch 20 | train loss 0.0343 acc 0.9873 | val loss 0.0209 acc 0.9933 EER 0.61% | lr 5.0e-05 | 16.1 menit
+[08:41:01] epoch 21 | train loss 0.0342 acc 0.9874 | val loss 0.0216 acc 0.9932 EER 0.62% | lr 5.0e-05 | 16.3 menit
+[08:57:18] epoch 22 | train loss 0.0269 acc 0.9905 | val loss 0.0226 acc 0.9932 EER 0.62% | lr 2.5e-05 | 16.3 menit
+[09:13:44] epoch 23 | train loss 0.0258 acc 0.9908 | val loss 0.0202 acc 0.9938 EER 0.59% | lr 2.5e-05 | 16.4 menit
+[09:13:44]   model terbaik baru disimpan (epoch 23)
+[09:30:15] epoch 24 | train loss 0.0252 acc 0.9910 | val loss 0.0191 acc 0.9939 EER 0.63% | lr 2.5e-05 | 16.5 menit
+[09:46:53] epoch 25 | train loss 0.0239 acc 0.9917 | val loss 0.0201 acc 0.9938 EER 0.64% | lr 2.5e-05 | 16.6 menit
+[10:03:21] epoch 26 | train loss 0.0234 acc 0.9918 | val loss 0.0166 acc 0.9952 EER 0.49% | lr 2.5e-05 | 16.5 menit
+[10:03:21]   model terbaik baru disimpan (epoch 26)
+[10:20:23] epoch 27 | train loss 0.0235 acc 0.9917 | val loss 0.0168 acc 0.9952 EER 0.51% | lr 2.5e-05 | 17.0 menit
+[10:38:08] epoch 28 | train loss 0.0225 acc 0.9919 | val loss 0.0199 acc 0.9942 EER 0.53% | lr 2.5e-05 | 17.8 menit
+[10:54:34] epoch 29 | train loss 0.0227 acc 0.9918 | val loss 0.0177 acc 0.9949 EER 0.55% | lr 2.5e-05 | 16.4 menit
+[11:10:52] epoch 30 | train loss 0.0185 acc 0.9934 | val loss 0.0204 acc 0.9941 EER 0.56% | lr 1.3e-05 | 16.3 menit
+[11:10:52] Evaluasi akhir: ambang dari seluruh data validation, metrik pada seluruh data test
+[11:11:56] TEST: EER 0.68% | akurasi 99.32% | F1 0.995 | AUC 0.9996 | asli dituduh palsu 97/16799 | palsu lolos 245/33236
+[11:11:56] Per bahasa:
+[11:11:56]   hi: EER 0.96% | akurasi 98.55% | n 8,115
+[11:11:56]   id: EER 0.34% | akurasi 99.66% | n 9,399
+[11:11:56]   ms: EER 1.42% | akurasi 98.69% | n 6,542
+[11:11:56]   ta: EER 0.19% | akurasi 99.82% | n 6,019
+[11:11:56]   th: EER 0.47% | akurasi 99.55% | n 9,903
+[11:11:56]   vi: EER 0.47% | akurasi 99.50% | n 10,057
+[11:11:56] Recall per generator: {'Vietnamese_common_vits': 99.8, 'Vietnamese_vivos_vits': 99.9, 'chatgpt_tts_flac': 99.9, 'elevenlabs': 97.9, 'heygen': 99.8, 'hindi_common_edge_tts': 100.0, 'hindi_common_fastspeech': 100.0, 'hindi_common_indic-tts': 100.0, 'hindi_common_vits_mms': 100.0, 'hindi_common_xttsv2': 70.8, 'hindi_indic_edge_tts': 100.0, 'hindi_indic_fastspeech': 100.0, 'hindi_indic_indic-tts': 100.0, 'hindi_indic_tts_vits-mms': 100.0, 'hindi_indic_tts_xtts-v2': 100.0, 'indonesian_common_coqui': 100.0, 'indonesian_common_edge_tts': 100.0, 'indonesian_common_f5': 97.8, 'indonesian_common_vits': 100.0, 'indonesian_giga2_coqui': 100.0, 'indonesian_giga2_edge_tts': 100.0, 'indonesian_giga2_f5': 99.5, 'indonesian_giga2_vits': 100.0, 'malay_conv_vits': 99.3, 'malay_conversational_edge_tts': 100.0, 'malay_conversational_f5': 99.3, 'malay_conversational_fastpitch': 100.0, 'malay_conversational_glow': 99.3, 'malay_conversational_melgan_fastspeech2': 93.2, 'malay_conversational_tacotron2': 100.0, 'malay_stt_edge_tts': 100.0, 'malay_stt_f5': 95.2, 'malay_stt_fastpitch': 100.0, 'malay_stt_glow': 100.0, 'malay_stt_melgan_fastspeech2': 100.0, 'malay_stt_tacotron2': 100.0, 'malay_stt_vits': 100.0, 'malay_yt-edge_tts': 100.0, 'malay_yt_f5': 91.4, 'malay_yt_fastpitch': 100.0, 'malay_yt_glow': 100.0, 'malay_yt_melgan_fastspeech2': 100.0, 'malay_yt_tacotron2': 100.0, 'malay_yt_vits': 100.0, 'minimax': 100.0, 'tamil_common_edge_tts': 100.0, 'tamil_common_fastspeech': 99.7, 'tamil_common_indic-tts': 100.0, 'tamil_common_vits': 100.0, 'tamil_indic_edge_tts': 100.0, 'tamil_indic_indic-tts': 100.0, 'tamil_indic_main_fastspeech': 100.0, 'tamil_indic_vits': 100.0, 'thai_commmon_edge_tts': 100.0, 'thai_common_coqui': 100.0, 'thai_common_f5-tts': 98.7, 'thai_common_vits': 100.0, 'thai_dialect_coqui': 100.0, 'thai_dialect_edge_tts': 100.0, 'thai_dialect_f5-tts': 99.0, 'thai_dialect_vits': 100.0, 'vienamese_common_edge_tts': 99.9, 'vienamese_vivos_edge_tts': 100.0, 'vietnamese_common_f5-tts': 97.3, 'vietnamese_vivos_f5-tts': 100.0}
+[11:11:56] Waktu training 488.4 menit | inferensi CPU 4.0 ms per klip
+[11:11:56] Model untuk aplikasi: C:\Deeplearn\runs\cnn_bilstm_codec\model_package.pt

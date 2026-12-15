@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cek suara buatan AI</title>
+  <meta name="description" content="Periksa apakah sebuah rekaman suara atau voice note dibuat oleh AI.">
+  <link rel="preload" href="/static/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="/static/assets/index-tsfGyMq7.js"></script>
+  <link rel="stylesheet" crossorigin href="/static/assets/index-CsmSzjpt.css">
+</head>
+<body>
+  <header class="top">
+    <span class="brand">Cek suara buatan AI</span>
+    <a href="#cara-kerja">Cara kerja</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Rekaman ini suara orang, atau buatan AI?</h1>
+      <p class="lead">Unggah voice note atau rekaman suara. Kami periksa setiap bagiannya dan menunjukkan bagian mana yang terdengar seperti suara buatan AI.</p>
+    </section>
+
+    <section class="analyzer" aria-label="Periksa rekaman">
+      <div id="strip" class="strip" data-state="idle" tabindex="0" role="button"
+           aria-label="Tarik file audio ke sini, atau tekan Enter untuk memilih file">
+        <canvas id="wave" aria-hidden="true"></canvas>
+        <p id="stripHint" class="strip-hint">Tarik file audio ke sini</p>
+      </div>
+
+      <div class="actions">
+        <label class="btn btn-primary" for="fileInput">Pilih file audio</label>
+        <input id="fileInput" type="file" accept="audio/*,.opus,.ogg,.m4a,.amr,.wav,.mp3,.flac,.webm" hidden>
+        <button id="recBtn" class="btn btn-secondary" type="button">Rekam suara</button>
+        <p class="formats">WAV, MP3, M4A, Opus (voice note WhatsApp), FLAC. Maksimal 25 MB.</p>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section id="result" class="result" hidden aria-live="polite">
+      <div class="verdict">
+        <span id="verdictMark" class="verdict-mark" aria-hidden="true"></span>
+        <div>
+          <h2 id="verdictTitle"></h2>
+          <p id="verdictText" class="verdict-text"></p>
+        </div>
+      </div>
+
+      <div class="meter" aria-hidden="true">
+        <div class="meter-track">
+          <span class="zone zone-asli"></span><span class="zone zone-ragu"></span><span class="zone zone-palsu"></span>
+          <span id="meterPin" class="meter-pin"></span>
+        </div>
+        <div class="meter-labels"><span>Suara orang</span><span>Belum pasti</span><span>Buatan AI</span></div>
+      </div>
+      <p id="meterValue" class="meter-value"></p>
+
+      <div class="listen">
+        <audio id="player" controls preload="metadata"></audio>
+        <p class="hint">Warna pada gelombang di atas menunjukkan hasil tiap bagian. Klik gelombang untuk mendengarkan bagian itu.</p>
+        <ul class="legend">
+          <li><span class="sw sw-asli"></span>Terdengar seperti suara orang</li>
+          <li><span class="sw sw-ragu"></span>Belum pasti</li>
+          <li><span class="sw sw-palsu"></span>Terdengar seperti buatan AI</li>
+          <li><span class="sw sw-none"></span>Hening, tidak diperiksa</li>
+        </ul>
+      </div>
+
+      <div id="advice" class="advice" hidden>
+        <h3>Kalau rekaman ini meminta sesuatu</h3>
+        <ul>
+          <li>Jangan langsung transfer uang atau mengirim kode OTP.</li>
+          <li>Telepon balik orangnya lewat nomor yang sudah kamu simpan, bukan nomor yang mengirim rekaman.</li>
+          <li>Tanyakan hal yang hanya diketahui kalian berdua.</li>
+        </ul>
+      </div>
+
+      <dl class="facts">
+        <div><dt>Durasi rekaman</dt><dd id="factDur"></dd></div>
+        <div><dt>Suara yang diperiksa</dt><dd id="factSpeech"></dd></div>
+        <div><dt>Bagian yang dianalisis</dt><dd id="factWin"></dd></div>
+        <div><dt>Waktu proses</dt><dd id="factTime"></dd></div>
+      </dl>
+
+      <button id="againBtn" class="btn btn-secondary" type="button">Periksa rekaman lain</button>
+    </section>
+
+    <section id="cara-kerja" class="about">
+      <h2>Cara kerja</h2>
+      <p>Rekamanmu diubah menjadi 16 kHz, bagian heningnya dipotong, lalu dipecah menjadi potongan 4 detik yang saling tumpang tindih. Setiap potongan diperiksa oleh model CNN-BiLSTM yang mempelajari pola spektrum suara asli dan suara sintetis. Hasil semua potongan digabung menjadi satu kesimpulan.</p>
+      <p>Model dilatih dengan dataset SEA-Spoof, yang berisi lebih dari 200 ribu klip suara asli dan suara dari puluhan generator TTS serta voice cloning. Saat latihan, sebagian suara sengaja dikompresi seperti voice note WhatsApp, MP3, dan telepon supaya model tetap akurat pada rekaman sehari-hari.</p>
+
+      <h3>Seberapa akurat</h3>
+      <p>Diukur dengan equal error rate (EER) pada data uji yang tidak pernah dilihat model. Makin kecil makin baik.</p>
+      <table class="acc" id="accTable">
+        <thead><tr><th scope="col">Kondisi rekaman</th><th scope="col">EER</th></tr></thead>
+        <tbody>
+          <tr><td>Rekaman bersih</td><td data-k="bersih">0,68%</td></tr>
+          <tr><td>Voice note WhatsApp (Opus)</td><td data-k="opus">1,63%</td></tr>
+          <tr><td>MP3</td><td data-k="mp3">1,42%</td></tr>
+          <tr><td>Kualitas telepon (AMR)</td><td data-k="amr">2,39%</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Batasan</h3>
+      <ul class="limits">
+        <li>Paling akurat untuk bahasa Indonesia, Melayu, Thai, Vietnam, Hindi, dan Tamil. Hasil untuk bahasa lain, termasuk bahasa Inggris, belum teruji.</li>
+        <li>Generator suara AI baru bisa saja belum dikenali. Hasil ini adalah petunjuk, bukan bukti.</li>
+        <li>Musik, suara latar yang sangat ramai, atau rekaman tanpa orang bicara bisa membuat hasil keliru.</li>
+      </ul>
+      <p class="privacy">Audio yang kamu unggah hanya diproses sesaat dan tidak disimpan.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Proyek mata kuliah Deep Learning. Dilatih dengan dataset SEA-Spoof untuk keperluan penelitian non-komersial.</p>
+  </footer>
+
+</body>
+</html>

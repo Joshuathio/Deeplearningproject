@@ -1,0 +1,41 @@
+[11:23:09] Run: w2v2_top6_codec | device: NVIDIA GeForce RTX 5070 Ti | args: {'data': 'data_full', 'out': 'runs', 'name': None, 'model': 'w2v2_top6', 'w2v2_name': None, 'langs': None, 'epochs': 15, 'patience': 5, 'batch_size': 16, 'lr': 3e-05, 'optimizer': 'adam', 'weight_decay': 0.01, 'augment': 'codec', 'codec_prob': 0.3, 'samples_per_epoch': 50000, 'val_per_cell': 2000, 'workers': 6, 'seed': 42, 'resume': True, 'no_amp': False}
+[11:23:09] Data train: {0: {'hi': 11458, 'id': 16519, 'ms': 3071, 'ta': 6973, 'th': 11200, 'vi': 10775}, 1: {'hi': 23378, 'id': 29158, 'ms': 19081, 'ta': 16997, 'th': 28815, 'vi': 22940}}
+[11:23:09] train 200,365 | val (per epoch) 23,595 dari 49,565 | test 50,035
+[11:23:10] Codec ffmpeg yang tersedia: ['mp3', 'opus', 'amr']
+[11:23:16] Model w2v2_top6: 315,701,377 parameter (84,759,169 dilatih)
+[11:33:36] epoch  1 | train loss 0.3378 acc 0.8489 | val loss 0.0964 acc 0.9698 EER 3.00% | lr 3.0e-05 | 10.3 menit
+[11:33:39]   model terbaik baru disimpan (epoch 1)
+[11:43:25] epoch  2 | train loss 0.1730 acc 0.9324 | val loss 0.0613 acc 0.9811 EER 1.84% | lr 3.0e-05 | 9.7 menit
+[11:43:27]   model terbaik baru disimpan (epoch 2)
+[11:53:14] epoch  3 | train loss 0.1307 acc 0.9504 | val loss 0.0549 acc 0.9824 EER 1.68% | lr 3.0e-05 | 9.8 menit
+[11:53:16]   model terbaik baru disimpan (epoch 3)
+[12:03:09] epoch  4 | train loss 0.1035 acc 0.9611 | val loss 0.0599 acc 0.9809 EER 1.47% | lr 3.0e-05 | 9.9 menit
+[12:03:10]   model terbaik baru disimpan (epoch 4)
+[12:13:01] epoch  5 | train loss 0.0880 acc 0.9664 | val loss 0.0322 acc 0.9901 EER 0.88% | lr 3.0e-05 | 9.8 menit
+[12:13:02]   model terbaik baru disimpan (epoch 5)
+[12:22:47] epoch  6 | train loss 0.0766 acc 0.9714 | val loss 0.0466 acc 0.9851 EER 0.99% | lr 3.0e-05 | 9.7 menit
+[12:32:41] epoch  7 | train loss 0.0657 acc 0.9755 | val loss 0.0298 acc 0.9905 EER 0.79% | lr 3.0e-05 | 9.9 menit
+[12:32:43]   model terbaik baru disimpan (epoch 7)
+[12:42:29] epoch  8 | train loss 0.0576 acc 0.9790 | val loss 0.0450 acc 0.9871 EER 0.91% | lr 3.0e-05 | 9.7 menit
+[12:52:15] epoch  9 | train loss 0.0564 acc 0.9799 | val loss 0.0436 acc 0.9866 EER 0.86% | lr 3.0e-05 | 9.7 menit
+[13:01:55] epoch 10 | train loss 0.0487 acc 0.9821 | val loss 0.0569 acc 0.9857 EER 1.00% | lr 3.0e-05 | 9.6 menit
+[13:11:43] epoch 11 | train loss 0.0397 acc 0.9853 | val loss 0.0436 acc 0.9894 EER 0.94% | lr 1.5e-05 | 9.8 menit
+[13:21:35] epoch 12 | train loss 0.0358 acc 0.9868 | val loss 0.0249 acc 0.9928 EER 0.63% | lr 1.5e-05 | 9.8 menit
+[13:21:36]   model terbaik baru disimpan (epoch 12)
+[13:31:34] epoch 13 | train loss 0.0327 acc 0.9879 | val loss 0.0334 acc 0.9907 EER 0.83% | lr 1.5e-05 | 9.9 menit
+[13:41:32] epoch 14 | train loss 0.0360 acc 0.9869 | val loss 0.0217 acc 0.9944 EER 0.55% | lr 1.5e-05 | 9.9 menit
+[13:41:33]   model terbaik baru disimpan (epoch 14)
+[13:51:24] epoch 15 | train loss 0.0322 acc 0.9879 | val loss 0.0203 acc 0.9946 EER 0.53% | lr 1.5e-05 | 9.8 menit
+[13:51:26]   model terbaik baru disimpan (epoch 15)
+[13:51:30] Evaluasi akhir: ambang dari seluruh data validation, metrik pada seluruh data test
+[13:58:54] TEST: EER 1.89% | akurasi 97.33% | F1 0.980 | AUC 0.9984 | asli dituduh palsu 93/16799 | palsu lolos 1243/33236
+[13:58:54] Per bahasa:
+[13:58:54]   hi: EER 1.34% | akurasi 97.34% | n 8,115
+[13:58:54]   id: EER 1.57% | akurasi 97.79% | n 9,399
+[13:58:54]   ms: EER 4.38% | akurasi 95.63% | n 6,542
+[13:58:54]   ta: EER 1.01% | akurasi 97.59% | n 6,019
+[13:58:54]   th: EER 1.89% | akurasi 97.36% | n 9,903
+[13:58:54]   vi: EER 1.14% | akurasi 97.81% | n 10,057
+[13:58:54] Recall per generator: {'Vietnamese_common_vits': 99.9, 'Vietnamese_vivos_vits': 100.0, 'chatgpt_tts_flac': 100.0, 'elevenlabs': 52.5, 'heygen': 98.5, 'hindi_common_edge_tts': 100.0, 'hindi_common_fastspeech': 100.0, 'hindi_common_indic-tts': 100.0, 'hindi_common_vits_mms': 100.0, 'hindi_common_xttsv2': 94.0, 'hindi_indic_edge_tts': 100.0, 'hindi_indic_fastspeech': 100.0, 'hindi_indic_indic-tts': 100.0, 'hindi_indic_tts_vits-mms': 100.0, 'hindi_indic_tts_xtts-v2': 100.0, 'indonesian_common_coqui': 100.0, 'indonesian_common_edge_tts': 100.0, 'indonesian_common_f5': 99.6, 'indonesian_common_vits': 100.0, 'indonesian_giga2_coqui': 100.0, 'indonesian_giga2_edge_tts': 100.0, 'indonesian_giga2_f5': 93.6, 'indonesian_giga2_vits': 100.0, 'malay_conv_vits': 99.3, 'malay_conversational_edge_tts': 100.0, 'malay_conversational_f5': 99.3, 'malay_conversational_fastpitch': 100.0, 'malay_conversational_glow': 100.0, 'malay_conversational_melgan_fastspeech2': 98.6, 'malay_conversational_tacotron2': 100.0, 'malay_stt_edge_tts': 100.0, 'malay_stt_f5': 100.0, 'malay_stt_fastpitch': 100.0, 'malay_stt_glow': 100.0, 'malay_stt_melgan_fastspeech2': 100.0, 'malay_stt_tacotron2': 100.0, 'malay_stt_vits': 99.3, 'malay_yt-edge_tts': 100.0, 'malay_yt_f5': 100.0, 'malay_yt_fastpitch': 100.0, 'malay_yt_glow': 100.0, 'malay_yt_melgan_fastspeech2': 100.0, 'malay_yt_tacotron2': 100.0, 'malay_yt_vits': 100.0, 'minimax': 100.0, 'tamil_common_edge_tts': 100.0, 'tamil_common_fastspeech': 100.0, 'tamil_common_indic-tts': 100.0, 'tamil_common_vits': 100.0, 'tamil_indic_edge_tts': 100.0, 'tamil_indic_indic-tts': 100.0, 'tamil_indic_main_fastspeech': 100.0, 'tamil_indic_vits': 100.0, 'thai_commmon_edge_tts': 100.0, 'thai_common_coqui': 100.0, 'thai_common_f5-tts': 97.2, 'thai_common_vits': 100.0, 'thai_dialect_coqui': 100.0, 'thai_dialect_edge_tts': 100.0, 'thai_dialect_f5-tts': 99.2, 'thai_dialect_vits': 100.0, 'vienamese_common_edge_tts': 100.0, 'vienamese_vivos_edge_tts': 100.0, 'vietnamese_common_f5-tts': 92.8, 'vietnamese_vivos_f5-tts': 100.0}
+[13:58:54] Waktu training 148.2 menit | inferensi CPU 319.9 ms per klip
+[13:58:54] Model untuk aplikasi: C:\Deeplearn\runs\w2v2_top6_codec\model_package.pt

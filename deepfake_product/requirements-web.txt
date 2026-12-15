@@ -1,0 +1,8 @@
+torch>=2.3
+numpy
+librosa
+soundfile
+soxr
+fastapi
+uvicorn
+python-multipart
