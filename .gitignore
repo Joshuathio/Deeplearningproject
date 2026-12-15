@@ -27,3 +27,4 @@ aasist/
 .vscode/
 Thumbs.db
 desktop.ini
+!deepfake_product/models/model_package.pt
