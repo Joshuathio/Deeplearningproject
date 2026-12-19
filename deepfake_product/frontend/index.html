@@ -5,68 +5,156 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cek suara buatan AI</title>
   <meta name="description" content="Periksa apakah sebuah rekaman suara atau voice note dibuat oleh AI.">
+  <meta name="theme-color" content="#f2f4f7">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cek suara buatan AI">
+  <meta property="og:description" content="Periksa apakah sebuah rekaman suara atau voice note dibuat oleh AI.">
+  <meta property="og:locale" content="id_ID">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Terapkan tema pilihan sebelum render supaya tidak berkedip. */
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
 </head>
 <body>
+  <a class="skip" href="#main">Lewati ke konten utama</a>
+
   <header class="top">
-    <span class="brand">Cek suara buatan AI</span>
-    <a href="#cara-kerja">Cara kerja</a>
+    <div class="top-in">
+      <span class="brand">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="13" width="3" height="6" rx="1.5"/><rect x="11" y="8" width="3" height="16" rx="1.5"/><rect x="16" y="11" width="3" height="10" rx="1.5"/><rect x="21" y="6" width="3" height="20" rx="1.5"/></svg>
+        Cek suara buatan AI
+      </span>
+      <nav class="top-nav" aria-label="Utama">
+        <a class="nav-link" href="#cara-kerja">Cara kerja</a>
+        <button id="themeBtn" class="theme-btn" type="button" data-mode="auto" aria-label="Tema: Otomatis. Klik untuk mengganti.">
+          <svg class="ico ico-auto" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <svg class="ico ico-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="ico ico-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <span id="themeLabel" class="theme-label">Otomatis</span>
+        </button>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="intro">
       <h1>Rekaman ini suara orang, atau buatan AI?</h1>
       <p class="lead">Unggah voice note atau rekaman suara. Kami periksa setiap bagiannya dan menunjukkan bagian mana yang terdengar seperti suara buatan AI.</p>
     </section>
 
     <section class="analyzer" aria-label="Periksa rekaman">
-      <div id="strip" class="strip" data-state="idle" tabindex="0" role="button"
-           aria-label="Tarik file audio ke sini, atau tekan Enter untuk memilih file">
-        <canvas id="wave" aria-hidden="true"></canvas>
-        <p id="stripHint" class="strip-hint">Tarik file audio ke sini</p>
+      <div id="stripWrap" class="strip-wrap">
+        <div id="strip" class="strip" data-state="idle" tabindex="0" role="button"
+             aria-label="Tarik file audio ke sini, atau tekan Enter untuk memilih file">
+          <canvas id="wave" aria-hidden="true"></canvas>
+          <span class="busy-dot" aria-hidden="true"></span>
+          <div class="strip-empty">
+            <svg class="up-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+            <p id="stripHint" class="strip-hint">Tarik file audio ke sini</p>
+            <p class="drag-text" aria-hidden="true">Lepaskan untuk memeriksa</p>
+          </div>
+        </div>
+        <div id="recHud" class="rec-hud" aria-hidden="true" hidden>
+          <svg class="ring" viewBox="0 0 48 48"><circle class="ring-bg" cx="24" cy="24" r="20"/><circle id="ringFg" class="ring-fg" cx="24" cy="24" r="20" pathLength="1"/></svg>
+          <span id="hudText" class="hud-text"></span>
+        </div>
+        <div id="partBadge" class="part-badge" aria-hidden="true" hidden></div>
+        <div id="tip" class="tip" aria-hidden="true" hidden>
+          <span id="tipTime" class="tip-time"></span>
+          <span class="tip-row"><i id="tipDot" class="dot"></i><span id="tipLabel"></span></span>
+        </div>
       </div>
+
+      <p id="fileInfo" class="file-info" hidden>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+        <span id="fileName" class="file-name"></span>
+        <span id="fileMeta" class="file-meta"></span>
+      </p>
 
       <div class="actions">
         <label class="btn btn-primary" for="fileInput">Pilih file audio</label>
         <input id="fileInput" type="file" accept="audio/*,.opus,.ogg,.m4a,.amr,.wav,.mp3,.flac,.webm" hidden>
         <button id="recBtn" class="btn btn-secondary" type="button">Rekam suara</button>
-        <p class="formats">WAV, MP3, M4A, Opus (voice note WhatsApp), FLAC. Maksimal 25 MB.</p>
+        <ul class="chips" aria-label="Format yang didukung">
+          <li class="chip">WAV</li>
+          <li class="chip">MP3</li>
+          <li class="chip">M4A</li>
+          <li class="chip">Opus (voice note WhatsApp)</li>
+          <li class="chip">FLAC</li>
+          <li class="chip">Maksimal 25 MB</li>
+        </ul>
+        <p class="privacy-note">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          Audio kamu hanya diproses sesaat dan tidak disimpan.
+        </p>
       </div>
 
       <p id="status" class="status" role="status" aria-live="polite"></p>
       <p id="error" class="error" role="alert" hidden></p>
     </section>
 
-    <section id="result" class="result" hidden aria-live="polite">
-      <div class="verdict">
+    <section id="result" class="result" hidden>
+      <p id="resultLive" class="sr-only" role="status"></p>
+      <div class="verdict stage" style="--i:0">
         <span id="verdictMark" class="verdict-mark" aria-hidden="true"></span>
         <div>
-          <h2 id="verdictTitle"></h2>
+          <div class="verdict-head">
+            <svg class="verdict-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <g class="ic ic-asli"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></g>
+              <g class="ic ic-palsu"><path pathLength="1" d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path pathLength="1" d="M12 9v4"/><path d="M12 17h.01"/></g>
+              <g class="ic ic-ragu"><path pathLength="1" d="M9.2 9.2a3 3 0 1 1 4.3 2.7c-.9.5-1.5 1.1-1.5 2.1"/><path d="M12 17.5h.01"/></g>
+            </svg>
+            <h2 id="verdictTitle"><span id="verdictFull" class="sr-only"></span><span aria-hidden="true"><span id="typedOn"></span><span id="typedOff" class="typed-off"></span></span></h2>
+          </div>
           <p id="verdictText" class="verdict-text"></p>
         </div>
       </div>
 
-      <div class="meter" aria-hidden="true">
+      <div class="meter stage" style="--i:1" aria-hidden="true">
         <div class="meter-track">
           <span class="zone zone-asli"></span><span class="zone zone-ragu"></span><span class="zone zone-palsu"></span>
+          <span class="tick" style="left:30%" data-v="30"></span><span class="tick" style="left:70%" data-v="70"></span>
           <span id="meterPin" class="meter-pin"></span>
         </div>
         <div class="meter-labels"><span>Suara orang</span><span>Belum pasti</span><span>Buatan AI</span></div>
       </div>
-      <p id="meterValue" class="meter-value"></p>
+      <p class="meter-value stage" style="--i:1" aria-hidden="true">Skor buatan AI: <strong id="scoreNum">0</strong> dari 100. <span class="meter-note">Di bawah 30 suara orang, di atas 70 buatan AI.</span></p>
 
-      <div class="listen">
+      <div class="listen stage" style="--i:2">
         <audio id="player" controls preload="metadata"></audio>
-        <p class="hint">Warna pada gelombang di atas menunjukkan hasil tiap bagian. Klik gelombang untuk mendengarkan bagian itu.</p>
+        <p class="hint">Warna pada gelombang di atas menunjukkan hasil tiap bagian. Arahkan atau ketuk gelombang untuk melihat detail, klik untuk mendengarkan bagian itu.</p>
         <ul class="legend">
           <li><span class="sw sw-asli"></span>Terdengar seperti suara orang</li>
           <li><span class="sw sw-ragu"></span>Belum pasti</li>
           <li><span class="sw sw-palsu"></span>Terdengar seperti buatan AI</li>
           <li><span class="sw sw-none"></span>Hening, tidak diperiksa</li>
         </ul>
+
+        <div id="suspects" class="suspects" hidden>
+          <div class="suspects-h">
+            <h3>Bagian paling mencurigakan</h3>
+            <button id="playSuspects" class="btn btn-secondary btn-sm" type="button">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
+              <span id="playSuspectsLabel">Dengarkan bagian mencurigakan</span>
+            </button>
+          </div>
+          <p id="playlistStatus" class="playlist-status" role="status"></p>
+          <ul id="suspectList" class="part-list"></ul>
+        </div>
+
+        <details class="parts">
+          <summary>Rincian semua bagian</summary>
+          <ul id="partsList" class="part-list"></ul>
+        </details>
       </div>
 
-      <div id="advice" class="advice" hidden>
+      <div id="advice" class="advice stage" style="--i:3" hidden>
         <h3>Kalau rekaman ini meminta sesuatu</h3>
         <ul>
           <li>Jangan langsung transfer uang atau mengirim kode OTP.</li>
@@ -75,46 +163,88 @@
         </ul>
       </div>
 
-      <dl class="facts">
+      <dl class="facts stage" style="--i:4">
         <div><dt>Durasi rekaman</dt><dd id="factDur"></dd></div>
         <div><dt>Suara yang diperiksa</dt><dd id="factSpeech"></dd></div>
         <div><dt>Bagian yang dianalisis</dt><dd id="factWin"></dd></div>
         <div><dt>Waktu proses</dt><dd id="factTime"></dd></div>
       </dl>
 
-      <button id="againBtn" class="btn btn-secondary" type="button">Periksa rekaman lain</button>
+      <button id="againBtn" class="btn btn-secondary stage" style="--i:5" type="button">Periksa rekaman lain</button>
     </section>
 
     <section id="cara-kerja" class="about">
       <h2>Cara kerja</h2>
-      <p>Rekamanmu diubah menjadi 16 kHz, bagian heningnya dipotong, lalu dipecah menjadi potongan 4 detik yang saling tumpang tindih. Setiap potongan diperiksa oleh model CNN-BiLSTM yang mempelajari pola spektrum suara asli dan suara sintetis. Hasil semua potongan digabung menjadi satu kesimpulan.</p>
-      <p>Model dilatih dengan dataset SEA-Spoof, yang berisi lebih dari 200 ribu klip suara asli dan suara dari puluhan generator TTS serta voice cloning. Saat latihan, sebagian suara sengaja dikompresi seperti voice note WhatsApp, MP3, dan telepon supaya model tetap akurat pada rekaman sehari-hari.</p>
+      <ol class="pipe" aria-label="Alur pemeriksaan. Pilih satu langkah untuk melihat penjelasannya.">
+        <li><button class="pipe-node" type="button" data-step="audio" aria-controls="pipeDetail" aria-expanded="false"><span class="pipe-n" aria-hidden="true">1</span>Audio</button></li>
+        <li><button class="pipe-node" type="button" data-step="khz" aria-controls="pipeDetail" aria-expanded="false"><span class="pipe-n" aria-hidden="true">2</span>16 kHz</button></li>
+        <li><button class="pipe-node" type="button" data-step="potong" aria-controls="pipeDetail" aria-expanded="false"><span class="pipe-n" aria-hidden="true">3</span>Potong 4 detik</button></li>
+        <li><button class="pipe-node" type="button" data-step="model" aria-controls="pipeDetail" aria-expanded="false"><span class="pipe-n" aria-hidden="true">4</span>Model</button></li>
+        <li><button class="pipe-node" type="button" data-step="gabung" aria-controls="pipeDetail" aria-expanded="false"><span class="pipe-n" aria-hidden="true">5</span>Gabungkan</button></li>
+      </ol>
+      <div id="pipeDetail" class="pipe-detail" aria-live="polite">
+        <p id="pipeText">Pilih satu langkah di atas untuk melihat penjelasan singkatnya.</p>
+        <div id="pipeDemo" class="demo" aria-hidden="true" hidden>
+          <div class="demo-bars" id="demoBars"></div>
+          <span class="win win-a"></span><span class="win win-b"></span>
+          <span class="demo-cap">Jendela 4 detik bergeser 2 detik tiap langkah</span>
+        </div>
+      </div>
+      <p class="about-p">Model dilatih dengan dataset SEA-Spoof, yang berisi lebih dari 200 ribu klip suara asli dan suara dari puluhan generator TTS serta voice cloning. Saat latihan, sebagian suara sengaja dikompresi seperti voice note WhatsApp, MP3, dan telepon supaya model tetap akurat pada rekaman sehari-hari.</p>
 
       <h3>Seberapa akurat</h3>
-      <p>Diukur dengan equal error rate (EER) pada data uji yang tidak pernah dilihat model. Makin kecil makin baik.</p>
-      <table class="acc" id="accTable">
-        <thead><tr><th scope="col">Kondisi rekaman</th><th scope="col">EER</th></tr></thead>
-        <tbody>
-          <tr><td>Rekaman bersih</td><td data-k="bersih">0,68%</td></tr>
-          <tr><td>Voice note WhatsApp (Opus)</td><td data-k="opus">1,63%</td></tr>
-          <tr><td>MP3</td><td data-k="mp3">1,42%</td></tr>
-          <tr><td>Kualitas telepon (AMR)</td><td data-k="amr">2,39%</td></tr>
-        </tbody>
-      </table>
-
-      <h3>Batasan</h3>
-      <ul class="limits">
-        <li>Paling akurat untuk bahasa Indonesia, Melayu, Thai, Vietnam, Hindi, dan Tamil. Hasil untuk bahasa lain, termasuk bahasa Inggris, belum teruji.</li>
-        <li>Generator suara AI baru bisa saja belum dikenali. Hasil ini adalah petunjuk, bukan bukti.</li>
-        <li>Musik, suara latar yang sangat ramai, atau rekaman tanpa orang bicara bisa membuat hasil keliru.</li>
+      <p class="about-p">Diukur dengan equal error rate (EER) pada data uji yang tidak pernah dilihat model. Makin kecil makin baik. EER adalah tingkat kesalahan saat model sama seringnya salah menuduh suara asli sebagai buatan AI dan sebaliknya.</p>
+      <ul class="eer" id="accTable">
+        <li tabindex="0" style="--i:0"><span class="eer-l">Rekaman bersih</span><span class="eer-v" data-k="bersih">0,68%</span><span class="eer-bar" aria-hidden="true"><i style="--w:28.5%"></i></span><span class="eer-tip">Pada titik EER, sekitar 0,68 dari 100 suara asli salah dianggap buatan AI, dan sekitar 0,68 dari 100 suara buatan AI salah dianggap asli.</span></li>
+        <li tabindex="0" style="--i:1"><span class="eer-l">Voice note WhatsApp (Opus)</span><span class="eer-v" data-k="opus">1,63%</span><span class="eer-bar" aria-hidden="true"><i style="--w:68.2%"></i></span><span class="eer-tip">Pada titik EER, sekitar 1,63 dari 100 suara asli salah dianggap buatan AI, dan sekitar 1,63 dari 100 suara buatan AI salah dianggap asli.</span></li>
+        <li tabindex="0" style="--i:2"><span class="eer-l">MP3</span><span class="eer-v" data-k="mp3">1,42%</span><span class="eer-bar" aria-hidden="true"><i style="--w:59.4%"></i></span><span class="eer-tip">Pada titik EER, sekitar 1,42 dari 100 suara asli salah dianggap buatan AI, dan sekitar 1,42 dari 100 suara buatan AI salah dianggap asli.</span></li>
+        <li tabindex="0" style="--i:3"><span class="eer-l">Kualitas telepon (AMR)</span><span class="eer-v" data-k="amr">2,39%</span><span class="eer-bar" aria-hidden="true"><i style="--w:100%"></i></span><span class="eer-tip">Pada titik EER, sekitar 2,39 dari 100 suara asli salah dianggap buatan AI, dan sekitar 2,39 dari 100 suara buatan AI salah dianggap asli.</span></li>
       </ul>
-      <p class="privacy">Audio yang kamu unggah hanya diproses sesaat dan tidak disimpan.</p>
+
+      <details class="callout" open>
+        <summary class="callout-h">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+          <h3 id="batasan-h">Batasan</h3>
+          <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <ul class="limits">
+          <li>Paling akurat untuk bahasa Indonesia, Melayu, Thai, Vietnam, Hindi, dan Tamil. Hasil untuk bahasa lain, termasuk bahasa Inggris, belum teruji.</li>
+          <li>Generator suara AI baru bisa saja belum dikenali. Hasil ini adalah petunjuk, bukan bukti.</li>
+          <li>Musik, suara latar yang sangat ramai, atau rekaman tanpa orang bicara bisa membuat hasil keliru.</li>
+        </ul>
+      </details>
+
+      <p class="privacy">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        Audio yang kamu unggah hanya diproses sesaat dan tidak disimpan.
+      </p>
     </section>
   </main>
 
   <footer class="foot">
     <p>Proyek mata kuliah Deep Learning. Dilatih dengan dataset SEA-Spoof untuk keperluan penelitian non-komersial.</p>
+    <p class="foot-links">
+      <a href="https://github.com/Joshuathio/Deeplearningproject" target="_blank" rel="noopener">Kode sumber di GitHub<span class="sr-only"> (membuka tab baru)</span></a>
+      <button id="keysBtn" class="link-btn" type="button">Pintasan keyboard <kbd>?</kbd></button>
+      <label class="switch"><input id="soundToggle" type="checkbox"> Bunyi saat hasil muncul</label>
+    </p>
   </footer>
+
+  <dialog id="keysDialog" class="dialog" aria-labelledby="keysTitle">
+    <form method="dialog">
+      <h2 id="keysTitle">Pintasan keyboard</h2>
+      <dl class="keys">
+        <div><dt><kbd>Spasi</kbd></dt><dd>Putar atau jeda rekaman hasil</dd></div>
+        <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Mundur atau maju 5 detik</dd></div>
+        <div><dt><kbd>U</kbd></dt><dd>Buka pemilih file</dd></div>
+        <div><dt><kbd>R</kbd></dt><dd>Mulai atau berhenti merekam</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Batalkan hitung mundur rekam, atau tutup jendela ini</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd>Tampilkan jendela ini</dd></div>
+      </dl>
+      <label class="switch"><input id="keysToggle" type="checkbox" checked> Aktifkan pintasan</label>
+      <button class="btn btn-primary" value="close">Tutup</button>
+    </form>
+  </dialog>
 
   <script type="module" src="/src/main.ts"></script>
 </body>
